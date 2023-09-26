@@ -9,5 +9,7 @@ Welcome to the Bioinformatics-Tutorial wiki!
 | C/C++      | speed               | debug                        |                          |
 ## Markdown
 ### Tips＆Tools
-[wiki编写](https://blog.csdn.net/qq_33373173/article/details/81811199)教程\
+[wiki编写](https://blog.csdn.net/qq_33373173/article/details/81811199)\
 [Tables Generator](https://www.tablesgenerator.com/markdown_tables)自动生成表格的语法
+## Git
+## 算法(algorithm)和模型(model)的区别
