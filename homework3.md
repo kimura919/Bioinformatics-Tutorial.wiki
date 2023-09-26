@@ -8,9 +8,12 @@ docker run --name=yuxinyu_linux -dt -h bioinfo_docker --restart unless-stopped -
 ```
 # 分析test_command.gtf文件
 ## host的文件共享给 Docker
-将本地文件 test_command.gtf 放在 D:\Docker\yuxinyu_linux_share 路径下
+将本地文件 test_command.gtf 放在 D:\Docker\yuxinyu_linux_share 路径下，后进入docker建立homework3文件夹并把文件转移到该路径
 ```
-cd share 
+docker exec -it yuxinyu_linux bash
+mkdir homework3
+mv /home/test/share/test_command.gtf /home/test/homework3/test_command.gtf
+cd homework3
 ```
 ## 统计行数及字符数
 使用命令组合分别统计 test_command.gtf 文件的行数以及字符数。
@@ -67,10 +70,18 @@ chr_IV transcript ensembl 3762 836 . + . gene_id "YDL247W-A"; gene_version "1";
 ## 更改文件权限
 更改示例文件的权限，使得文件所有者及所在用户组用户可读、写、执行而其他用户只可读，展示权限修改前后的权限变化。
 ```
-chmod 764 test_command.gtf
-ls -l /home/test/share/test_command.gtf
+ls -l test_command.gtf
+chmod 774 test_command.gtf
+ls -l test_command.gtf
 ```
-
+权限修改前
+```
+-rwxrwxrwx 1 test test 636 Sep 26 14:12 test_command.gtf
+```
+权限修改后
+```
+-rwxrwxr-- 1 test test 636 Sep 26 14:12 test_command.gtf
+```
 
 
 
