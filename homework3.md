@@ -53,8 +53,25 @@ chromosome_IV transcript 3762 836
 通过man命令以及更多的资料学习简单的 awk 命令，尝试互换示例文件的第2列和第3列，并且对输出结果利用 sort 命令依照第4和第5列数字大小排序，将最终结果输出到result.gtf文件中。
 ```
 awk '{temp = $2; $2 = $3; $3 = temp; print}' test_command.gtf | sort -k4,4n -k5,5n > result.gtf
-cat cat result.gtf
+cat result.gtf
 ```
+chromosome_IV gene ensembl 762 3836 . + . gene_id "YDL247W-A"; gene_version "1";
+chr_IV transcript ensembl 802 2953 . + . gene_id "YDL248W"; gene_version "1";
+chromosome_IV CDS ensembl 1802 950 . + 0 gene_id "YDL248W"; gene_version "1";
+chr_IV start_codon ensembl 1802 1804 . + 0 gene_id "YDL248W"; gene_version "1";
+chr_IV gene ensembl 1802 2953 . + . gene_id "YDL248W"; gene_version "1";
+chromosome_IV exon ensembl 1802 2953 . + . gene_id "YDL248W"; gene_version "1";
+chromosome_IV stop_codon ensembl 2951 2953 . + 0 gene_id "YDL248W"; gene_version "1";
+chr_IV transcript ensembl 3762 836 . + . gene_id "YDL247W-A"; gene_version "1";
+```
+## 更改文件权限
+更改示例文件的权限，使得文件所有者及所在用户组用户可读、写、执行而其他用户只可读，展示权限修改前后的权限变化。
+```
+chmod 764 test_command.gtf
+ls -l /home/test/share/test_command.gtf
+```
+
+
 
 
 
