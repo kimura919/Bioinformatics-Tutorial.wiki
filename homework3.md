@@ -58,6 +58,8 @@ chromosome_IV transcript 3762 836
 awk '{temp = $2; $2 = $3; $3 = temp; print}' test_command.gtf | sort -k4,4n -k5,5n > result.gtf
 cat result.gtf
 ```
+输出结果：
+```
 chromosome_IV gene ensembl 762 3836 . + . gene_id "YDL247W-A"; gene_version "1";
 chr_IV transcript ensembl 802 2953 . + . gene_id "YDL248W"; gene_version "1";
 chromosome_IV CDS ensembl 1802 950 . + 0 gene_id "YDL248W"; gene_version "1";
