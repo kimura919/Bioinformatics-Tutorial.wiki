@@ -1,4 +1,3 @@
-Welcome to the Bioinformatics-Tutorial wiki!
 # Programming skill
 |            | good at             | not good at                  | appliction               |
 |------------|---------------------|------------------------------|--------------------------|
