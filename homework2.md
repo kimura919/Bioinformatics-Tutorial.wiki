@@ -46,12 +46,12 @@ cut -f 1,3,4,5 1.gtf | head
 `grep -v '^#' 1.gtf |awk '{print $3}'| sort | uniq -c  #提取并计数有多少类feature`
 + 使用 uniq -c 命令，它会统计并显示每个特征类型的出现次数，并在每个特征类型前面显示计数值。
 ### step3.2 计算特定feature特征长度
-输出所有特征的长度\
+**输出所有特征的长度**\
 `cat 1.gtf | awk ' { print $3, $5-$4 + 1 } ' | head `
 + 第5列的数值减去第4列的数值后+1，即得到特征feature的长度
 + gff/gtf文件的坐标从1开始，范围为闭区间 (我们之后会遇到的bed文件坐标从0开始，范围左闭右开)
 
-计算所有CDS的总长度
+**计算所有CDS的总长度**
 ```
 cat 1.gtf | awk 'BEGIN{size=0;}$3 =="CDS"{ len=$5-$4 + 1; size += len; print "Size:", size } ' | tail -n 1
 cat 1.gtf | awk 'BEGIN{L=0;}$3 =="CDS"{L+=$5-$4 + 1;}END{print L;}'
@@ -62,8 +62,8 @@ cat 1.gtf | awk '$3 =="CDS"{L+=$5-$4 + 1;}END{print L;}'
 + 第三个命令与第二个命令相似，但省略了 BEGIN 部分的变量初始化，直接在第一次遇到 "CDS" 特征时开始计算。它在每一行中查找第3列是否为 "CDS"，如果是，则计算 CDS 的长度（第5列减去第4列再加1），并将结果累加到 L 变量中。最后，在处理完所有行之后（END 部分），它输出了 L 变量的值，即 CDS 的长度总和。
 + 第二个和第三个命令分别在 BEGIN 部分初始化变量和直接开始计算，但它们都只输出最终的长度总和。
 
-计算1号染色体cds的平均长度
-`awk 'BEGIN  {s = 0;line = 0;}$3 =="CDS" && $1 =="I"{ s += $5-$4+1;line += 1}END {print "mean="s/line}' 1.gtf`\
+**计算1号染色体cds的平均长度**\
+`awk 'BEGIN  {s = 0;line = 0;}$3 =="CDS" && $1 =="I"{ s += $5-$4+1;line += 1}END {print "mean="s/line}' 1.gtf`
 + awk既可从pipe中读取输入，也可从文件中读取输入
 + BEGIN {s = 0; line = 0;}: 这是一个BEGIN块，在处理文本之前执行。它初始化了两个变量s和line，分别用于计算总长度和行数。s用于累积CDS（Coding Sequence）的长度，line用于计算符合条件的行数。
 + $3 =="CDS" && $1 =="I": 这是一个条件语句，用于筛选文本行。它检查第3列是否等于"CDS"，并且第1列是否等于"I"。如果两个条件都满足，那么这一行就被选中进行处理。
