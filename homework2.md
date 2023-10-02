@@ -63,7 +63,7 @@ cat 1.gtf | awk '$3 =="CDS"{L+=$5-$4 + 1;}END{print L;}'
 + 第二个和第三个命令分别在 BEGIN 部分初始化变量和直接开始计算，但它们都只输出最终的长度总和。
 
 计算1号染色体cds的平均长度
-# awk既可从pipe中读取输入，也可从文件中读取输入
 awk 'BEGIN  {s = 0;line = 0;}$3 =="CDS" && $1 =="I"{ s += $5-$4+1;line += 1}END {print "mean="s/line}' 1.gtf
-```
++ awk既可从pipe中读取输入，也可从文件中读取输入
+
 # 作业提交
