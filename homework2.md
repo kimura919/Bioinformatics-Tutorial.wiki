@@ -78,9 +78,29 @@ cat 1.gtf | awk '$3 =="CDS"{L+=$5-$4 + 1;}END{print L;}'
 ## step4.提取数据并存入新文件
 ### step4.1 提取数据存入txt文件示范
 `grep exon 1.gtf | awk '{print -+1}' | sort -n | tail -3 > 1.txt`
++ sort -n：这个部分使用sort命令对计算出的长度进行数值排序，其中-n选项表示按数值大小排序，而不是按字典顺序。
++ 输入命令 less 1.txt可进入vi一般模式界面显示输出结果;在英文输入法状态下按:q或:wq可以退回到终端shell窗口（wq是保存退出）。
+### step4.2 可执行文件编辑示范
+```
+vi run.sh
+#!/bin/bash 
+grep exon *.gtf | awk '{print $5-$4+1}' | sort -n | tail -3
+chmod u+x run.sh
+./run.sh
+```
++ 按 i 键切换至insert模式
++ #!/bin/bash告诉操作系统用/bin/bash作为解释器来运行脚本
+由于我们加上了#!/bin/bash一行，操作系统会用/bin/bash来运行脚本 如果没有给run.sh可执行的权限，运行./run.sh会提示permission denied 但是如果手动指定解释器，使用bash run.sh，也是可以正常运行的
 
 # 课后作业
 1. 列出1.gtf文件中 XI 号染色体上的后 10 个 CDS （按照每个CDS终止位置的基因组坐标进行sort）。
+```
+grep XI 1.gtf | grep CDS | sort -k5,5n | tail -n 10 > HW3_1.txt
+less HW3_1.txt
+```
+输出结果：
+
+
 2. 统计 IV 号染色体上各类 feature （1.gtf文件的第3列，有些注释文件中还应同时考虑第2列） 的数目，并按升序排列。
 3. 寻找不在 IV 号染色体上的所有负链上的基因中最长的2条 CDS 序列，输出他们的长度。
 4. 寻找 XV 号染色体上长度最长的5条基因，并输出基因 id 及对应的长度。
