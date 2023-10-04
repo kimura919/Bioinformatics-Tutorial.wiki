@@ -95,7 +95,7 @@ chmod u+x run.sh
 # 课后作业
 1. 列出1.gtf文件中 XI 号染色体上的后 10 个 CDS （按照每个CDS终止位置的基因组坐标进行sort）。
 ```
-grep XI 1.gtf | grep CDS | sort -k5,5n | tail -n 10 > HW3_1.txt
+grep -w 'XI' 1.gtf | grep -w 'CDS' | sort -k5,5n | tail -n 10 > HW3_1.txt
 less HW3_1.txt
 ```
 输出结果：
