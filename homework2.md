@@ -111,20 +111,20 @@ XI      ensembl CDS     661442  663286  .       +       0       gene_id "YKR106W
 ```
 2. 统计 IV 号染色体上各类 feature （1.gtf文件的第3列，有些注释文件中还应同时考虑第2列） 的数目，并按升序排列。
 ```
-cat 1.gtf | awk '$1 == "IV" { counts[$3]++ } END { for (feature in counts) print feature, counts[feature] | "sort -k2,2n" }'
+cat 1.gtf | awk '$1 == "IV" { print $3 }' | sort | uniq -c | sort -k1,1n
 ```
 输出结果：
 ```
-start_codon 853
-stop_codon 853
-gene 886
-transcript 886
-CDS 895
-exon 933
+    853 start_codon
+    853 stop_codon
+    886 gene
+    886 transcript
+    895 CDS
+    933 exon
 ```
 3. 寻找不在 IV 号染色体上的所有负链上的基因中最长的2条 CDS 序列，输出他们的长度。
 ```
-cat 1.gtf | awk '$1 != "IV" && $7 == "-" && $3 == "CDS" { print $5 - $4 + 1 }' | sort -k1,1nr | head -n 2 | awk '{print $NF}'
+cat 1.gtf | awk '$1 != "IV" && $7 == "-" && $3 == "CDS" { print $5 - $4 + 1 }' | sort -k1,1nr | head -n 2
 ```
 输出结果：
 ```
