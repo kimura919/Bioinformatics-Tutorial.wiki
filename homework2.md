@@ -95,6 +95,7 @@ chmod u+x run.sh
 1. 列出1.gtf文件中 XI 号染色体上的后 10 个 CDS （按照每个CDS终止位置的基因组坐标进行sort）。
 ```
 cat 1.gtf | awk '$1 == "XI" && $3 == "CDS" { print $0 }' | sort -k5,5n | tail -n 10
+cat 1.gtf | awk '$10 == ""YLR106C"" { print $0 }'
 ```
 输出结果：
 ```
@@ -124,7 +125,30 @@ exon 933
 ```
 3. 寻找不在 IV 号染色体上的所有负链上的基因中最长的2条 CDS 序列，输出他们的长度。
 ```
-cat 1.gtf | awk '$1 != "IV" && $7 == "-" && $3 == "CDS" { print $0, $5 - $4 + 1 }' | sort -k7,7nr | head -n 2 | awk '{print $NF}'
+cat 1.gtf | awk '$1 != "IV" && $7 == "-" && $3 == "CDS" { print $5 - $4 + 1 }' | sort -k1,1nr | head -n 2 | awk '{print $NF}'
+```
+输出结果：
+```
+14730
+12276
 ```
 4. 寻找 XV 号染色体上长度最长的5条基因，并输出基因 id 及对应的长度。
+```
+cat 1.gtf | awk '$1 == "XV" && $3 == "gene" { print $10, $5 - $4 + 1 }' | sort -k2,2nr | head -n 5
+```
+输出结果：
+```
+"YOL081W"; 9240
+"YOR396W"; 5391
+"YOR192C-B"; 5314
+"YOR343W-B"; 5314
+"YOL103W-B"; 5269
+```
 5. 统计1.gtf列数
+```
+awk '!/^#/ && NF > 0 {print NF; exit}' 1.gtf
+```
+输出结果：
+```
+18
+```
