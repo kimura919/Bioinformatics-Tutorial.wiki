@@ -208,9 +208,9 @@ cat 1.gtf | awk '$1 == "XV" && $3 == "gene" { print $10, $5 - $4 + 1 }' | sort -
 ```
 5. 统计1.gtf列数
 ```
-awk '!/^#/ && NF > 0 {print NF; exit}' 1.gtf
+cat 1.gtf | awk -F '\t' '!/^#/ && NF > 0 {print NF; exit}'
 ```
 输出结果：
 ```
-18
+9
 ```
