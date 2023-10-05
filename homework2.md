@@ -95,7 +95,6 @@ chmod u+x run.sh
 1. 列出1.gtf文件中 XI 号染色体上的后 10 个 CDS （按照每个CDS终止位置的基因组坐标进行sort）。
 ```
 cat 1.gtf | awk '$1 == "XI" && $3 == "CDS" { print $0 }' | sort -k5,5n | tail -n 10
-cat 1.gtf | awk '$10 == ""YLR106C"" { print $0 }'
 ```
 输出结果：
 ```
