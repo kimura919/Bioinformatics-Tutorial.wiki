@@ -21,3 +21,75 @@ E=Kmn(e-lambda*S)
 通常来讲，我们认为E值小于10-5就是比较可性的S值结果。我们可以想象，相同的数据库，E=0.001时如果有1000条都有机会S值比现在这个要高的话，那么不E设置为10-6时可能就会只得到一条结果，就是S值最可靠的那个。
 
 > _请使用 Bash 脚本编程：将上面的蛋白序列随机打乱生成10个， 然后对这10个序列两两之间进行 blast 比对，输出并解释结果。（请上传bash脚本，注意做好重要code的注释；同时上传一个结果文件用来示例程序输出的结果以及你对这些结果的解释。）_
+
+首先写一个bash脚本，将上面的蛋白序列随机打乱生成10个蛋白序列
+```
+#!/bin/bash
+
+# 原始蛋白序列
+original_sequence="MSTRSVSSSSYRRMFGGPGTASRPSSSRSYVTTSTRTYSLGSALRPSTSRSLYASSPGGVYATRSSAVRL"
+
+# 创建一个目录来存储fasta文件
+mkdir -p HW3_sequences
+
+# 循环生成10个随机序列并保存为fasta文件
+for i in {1..10}; do
+  # 使用shuf命令随机打乱序列
+  shuffled_sequence=$(echo "$original_sequence" | fold -w 1 | shuf | tr -d '\n')
+
+  # 创建fasta格式的文件内容
+  fasta_content=">HW3_$i\n$shuffled_sequence"
+
+  # 保存fasta文件
+  echo -e "$fasta_content" > "HW3_sequences/HW3_$i.fasta"
+done
+```
+再写一个bash脚本，将生成的10个蛋白序列两两进行blastp
+```
+#!/bin/bash
+
+# 创建结果文件并清空内容
+> HW3_result.txt
+
+# 定义序列文件列表
+sequences=("HW3_1.fasta" "HW3_2.fasta" "HW3_3.fasta" "HW3_4.fasta" "HW3_5.fasta" "HW3_6.fasta" "HW3_7.fasta" "HW3_8.fasta" "HW3_9.fasta" "HW3_10.fasta")
+
+# 循环比对序列文件
+for ((i = 0; i < ${#sequences[@]}; i++)); do
+    for ((j = i + 1; j < ${#sequences[@]}; j++)); do
+        seq1="${sequences[i]}"
+        seq2="${sequences[j]}"
+        output="blastp_${seq1}_${seq2}.txt"
+
+        # 执行blastp比对
+        blastp -query "$seq1" -subject "$seq2" -out "$output" -outfmt 6
+
+        # 输出结果到结果文件
+        echo "Blastp比对结果 ($seq1 vs $seq2):" >> HW3_result.txt
+        cat "$output" >> HW3_result.txt
+        echo "-----------------------------------------" >> HW3_result.txt
+
+        # 删除临时比对结果文件
+        rm "$output"
+    done
+done
+```
+-outfmt 6 是 BLAST (Basic Local Alignment Search Tool) 中的一种输出格式选项。这个选项定义了 BLAST 结果文件的输出格式。具体来说，-outfmt 6 产生了一个表格格式的输出，每行表示一个比对的结果，不包括注释信息，适合机器读取和处理。
+
+这种格式的输出包含了一系列字段，通常按以下顺序排列：
+
+Query Name: 查询序列的标识符。
+Subject Name: 目标序列的标识符。
+% Identity: 比对中的相同核苷酸或氨基酸百分比。
+Alignment Length: 比对的长度。
+Mismatches: 不匹配的核苷酸或氨基酸数。
+Gap Openings: 开放的缺口数。
+Query Start: 查询序列的开始位置。
+Query End: 查询序列的结束位置。
+Subject Start: 目标序列的开始位置。
+Subject End: 目标序列的结束位置。
+E-Value: 比对的期望值 (E-值)。
+Bit Score: 比对的位分数。
+这种格式非常适合于在脚本或程序中自动处理比对结果，因为它提供了详细的信息，包括相似性百分比、比对的位置等。使用不同的-outfmt选项可以生成其他输出格式，以适应不同的需求。
+
+
