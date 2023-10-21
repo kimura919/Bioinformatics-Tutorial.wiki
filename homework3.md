@@ -44,7 +44,7 @@ for i in {1..10}; do
   echo -e "$fasta_content" > "HW3_sequences/HW3_$i.fasta"
 done
 ```
-再写一个bash脚本，将生成的10个蛋白序列两两进行blastp
+再写一个bash脚本，将生成的10个蛋白序列两两进行blastp，结果输出到HW3_result.txt文件中
 ```
 #!/bin/bash
 
