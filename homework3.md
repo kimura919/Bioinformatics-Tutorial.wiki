@@ -26,10 +26,9 @@ E=Kmn(e-lambda*S)
 ```
 #!/bin/bash
 
-# 原始蛋白序列
 original_sequence="MSTRSVSSSSYRRMFGGPGTASRPSSSRSYVTTSTRTYSLGSALRPSTSRSLYASSPGGVYATRSSAVRL"
 
-# 创建一个目录来存储fasta文件
+# 创建目录存储fasta文件
 mkdir -p HW3_sequences
 
 # 循环生成10个随机序列并保存为fasta文件
@@ -43,6 +42,27 @@ for i in {1..10}; do
   # 保存fasta文件
   echo -e "$fasta_content" > "HW3_sequences/HW3_$i.fasta"
 done
+```
+将原始蛋白序列随机打乱生成10个蛋白序列
+```
+>HW3_1
+RSPRYTRTGSRLSPPSYYASRVTAFVSGMTSGRSSMSSALGGSGYRRSLSSSSAVSALYPRTSTRSSTVT
+>HW3_2
+AGSSMRSLRVYSLSGTGTRRVRTSSSAASRTMYTYLSPRPSSRSAGPTFYSSSPVALGRSTYSSGRSTVS
+>HW3_3
+RGSTGSASSSLTYSGTPPSALRAVSSMRYTVLMRAYRSASVSTRSVTSTRSSGLYPTSYSSSPRGGFRRS
+>HW3_4
+ARYTSTRGAVSSPLSVRSYTYSSPGVLSSSTGSRGARPLSSRMSRSTSYTYSRAALVSFSRTGRPGMSTS
+>HW3_5
+PLSRYSVSSPTGATPRASSLRSTSGSRRGVYSATASRRSYTALYTSRVFSSLRGSTYSTMVSPSSGRGSM
+>HW3_7
+TAVYSSSYSVLTYSVVTLGARSASPSGRFSRSTSMAGSSTTRYSLYRTRSGSGLSRSSSPRPTGAMPSRR
+>HW3_8
+YTSGRMASGFSSSVSRGSVYSSTTLRSPSSRRGLSTYRARVMSTRTGSYPRSPAGPYSAVSSARTSLTLS
+>HW3_9
+RYYTAMSSRTRMLSSYSLSGRSAGARTVRAFTSSSTGSSTSLVSPVRTVGTPRSSARGSRYSPSSLYSPG
+>HW3_10
+RSYMVGLGSSSPGASTYSASARSVLSPTYPSSVTYRGTTSMSSRRFRRSAPGVRTTSTASSSGLRLSRSY
 ```
 再写一个bash脚本，将生成的10个蛋白序列两两进行blastp，结果输出到HW3_result.txt文件中
 ```
@@ -74,22 +94,19 @@ for ((i = 0; i < ${#sequences[@]}; i++)); do
     done
 done
 ```
--outfmt 6 是 BLAST (Basic Local Alignment Search Tool) 中的一种输出格式选项。这个选项定义了 BLAST 结果文件的输出格式。具体来说，-outfmt 6 产生了一个表格格式的输出，每行表示一个比对的结果，不包括注释信息，适合机器读取和处理。
+* -outfmt 6 是 BLAST 中的一种输出格式选项，每行表示一个比对的结果，自左向右分别是：\
+Query；Subject；Identity；Alignment Length；Mismatches；Gaps；Query Start；Query End；Subject Start；Subject End；E-Value；Bit Score\
 
-这种格式的输出包含了一系列字段，通常按以下顺序排列：
+比对结果见HW3_result.txt文件，我们以"HW3_1.fasta"和 "HW3_2.fasta"的比对结果为例进行解释\
+```
+Blastp比对结果 (HW3_1.fasta vs HW3_2.fasta):
+HW3_1	HW3_2	47.059	34	13	1	39	67	12	45	0.005	18.1
+HW3_1	HW3_2	40.625	32	18	1	7	37	39	70	0.093	14.6
+```
+* HW3_1是查询序列；HW3_2是目标序列；
+* HW3_1和HW3_2存在两处相似序列，第一处是HW3_1的39-67位和HW3_2的12-45位，比对序列长度34，相似性为47.059%，13处对比错误，E值为0.005，score为18.1
 
-Query Name: 查询序列的标识符。
-Subject Name: 目标序列的标识符。
-% Identity: 比对中的相同核苷酸或氨基酸百分比。
-Alignment Length: 比对的长度。
-Mismatches: 不匹配的核苷酸或氨基酸数。
-Gap Openings: 开放的缺口数。
-Query Start: 查询序列的开始位置。
-Query End: 查询序列的结束位置。
-Subject Start: 目标序列的开始位置。
-Subject End: 目标序列的结束位置。
-E-Value: 比对的期望值 (E-值)。
-Bit Score: 比对的位分数。
-这种格式非常适合于在脚本或程序中自动处理比对结果，因为它提供了详细的信息，包括相似性百分比、比对的位置等。使用不同的-outfmt选项可以生成其他输出格式，以适应不同的需求。
+
+
 
 
