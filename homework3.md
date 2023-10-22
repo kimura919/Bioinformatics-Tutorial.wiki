@@ -95,7 +95,7 @@ for ((i = 0; i < ${#sequences[@]}; i++)); do
 done
 ```
 * -outfmt 6 是 BLAST 中的一种输出格式选项，每行表示一个比对的结果，自左向右分别是：\
-Query；Subject；Identity；Alignment Length；Mismatches；Gaps；Query Start；Query End；Subject Start；Subject End；E-Value；Bit Score\
+Query；Subject；Identity；Alignment Length；Mismatches；Gaps；Query Start；Query End；Subject Start；Subject End；E-Value；Bit Score
 
 比对结果见HW3_result.txt文件，我们以"HW3_1.fasta"和 "HW3_2.fasta"的比对结果为例进行解释\
 ```
@@ -104,7 +104,8 @@ HW3_1	HW3_2	47.059	34	13	1	39	67	12	45	0.005	18.1
 HW3_1	HW3_2	40.625	32	18	1	7	37	39	70	0.093	14.6
 ```
 * HW3_1是查询序列；HW3_2是目标序列；
-* HW3_1和HW3_2存在两处相似序列，第一处是HW3_1的39-67位和HW3_2的12-45位，比对序列长度34，相似性为47.059%，13处对比错误，E值为0.005，score为18.1
+* HW3_1和HW3_2存在两个比对结果，即存在两处相似序列，第一处是HW3_1的39-67位和HW3_2的12-45位，比对序列长度34，相似性为47.059%，13个氨基酸不匹配，插入或缺失出现次数为1，E值为0.005，score为18.1；第二处是HW3_1的7-37位和HW3_2的39-70位，比对序列长度32，相似性为40.625%，18个氨基酸不匹配，插入或缺失出现次数为1，E值为0.093，score为14.6；
+* 需注意-outfmt 6 输出的gaps为插入或缺失出现的次数，而不是插入或缺失的实际氨基酸数量，即连续多个氨基酸的缺失只记为1处，比如HW3_1和HW3_2的两个比对结果的gaps都为1，但实际上第一个比对中有5个连续氨基酸的缺失，而第二个比对中有1个氨基酸的缺失。
 
 
 
