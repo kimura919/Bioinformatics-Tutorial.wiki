@@ -43,7 +43,7 @@ for i in {1..10}; do
   echo -e "$fasta_content" > "HW3_sequences/HW3_$i.fasta"
 done
 ```
-将原始蛋白序列随机打乱生成10个蛋白序列
+生成的10个蛋白序列为：
 ```
 >HW3_1
 RSPRYTRTGSRLSPPSYYASRVTAFVSGMTSGRSSMSSALGGSGYRRSLSSSSAVSALYPRTSTRSSTVT
