@@ -1,3 +1,6 @@
+
+***
+
 > _1. 请阐述bowtie中利用了 BWT 的什么性质提高了运算速度？并通过哪些策略优化了对内存的需求？_
 
 Bowtie是一种广泛用于高通量测序数据分析的工具，它利用Burrows-Wheeler Transform（BWT）来提高运算速度和优化内存使用。BWT是一种字符串压缩算法，它通过重新排列字符串中的字符，将相似字符放在一起，从而创建一个新的字符串，以便更有效地进行搜索和匹配。Bowtie 利用BWT的性质来提高运算速度，并通过一些策略来降低对内存的需求：
@@ -10,6 +13,9 @@ Bowtie是一种广泛用于高通量测序数据分析的工具，它利用Burro
 * 剪枝和贪心算法：Bowtie采用了一些剪枝策略和贪心算法，以减少搜索空间和计算复杂度。这有助于提高匹配速度和降低内存需求。
 
 * 空间压缩：Bowtie可以采用不同的空间压缩技术来减小内存占用，如使用较小的数据类型存储索引信息，以及使用压缩编码来存储匹配结果。
+
+***
+
 
 > _2. 用bowtie将 THA2.fa mapping 到 BowtieIndex/YeastGenome 上，得到 THA2.sam，统计mapping到不同染色体上的reads数量(即统计每条染色体都map上了多少条reads)。_
 
@@ -67,6 +73,9 @@ samtools view -S THA2.sam | cut -f 3 | sort | uniq -c
      74 chrXVI
 ```
 *代表前面224条不符合mapping条件的reads（包括136条存在超过1处错配和88条大于1处mapping位置的reads)
+
+***
+
 > _3. 查阅资料，回答以下问题：_
 
 > _3.1 什么是sam/bam文件中的"CIGAR string"? 它包含了什么信息?_
@@ -117,6 +126,8 @@ Mapping quality通常是通过考虑比对算法的不确定性、read的质量�
 > _3.4 仅根据sam/bam文件的信息，能否推断出read mapping到的区域对应的参考基因组序列? (提示:参考https://samtools.github.io/hts-specs/SAMtags.pdf中对于MD tag的介绍)_
 
 基于SAM/BAM文件中可用的信息，并不总是能够直接推断出读取映射到的确切参考基因组序列。SAM/BAM文件包含有关读取的对齐位置(例如，引用序列名称和位置)和CIGAR字符串的信息，该字符串描述了读取如何与引用对齐。但是，这些文件本身并不提供完整的引用序列。要确定实际的参考序列，需要参考在比对过程中使用的参考基因组数据库或文件。
+
+***
 
 > _4. 软件安装和资源文件的下载也是生物信息学实践中的重要步骤。请自行安装教程中未涉及的[bwa](https://github.com/lh3/bwa)软件，从[UCSC Genome Browser](https://hgdownload.soe.ucsc.edu/downloads.html)下载Yeast (S. cerevisiae, sacCer3)基因组序列。使用bwa对Yeast基因组sacCer3.fa建立索引，并利用bwa将THA2.fa，mapping到Yeast参考基因组上，并进一步转化输出得到THA2-bwa.sam文件。_
 
