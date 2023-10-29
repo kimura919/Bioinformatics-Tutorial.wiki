@@ -155,9 +155,11 @@ mv share/THA2.fq bwa_work/
 
 bwa.kit/run-bwamem -R '@RG\tPL:illumina' sacCer3.fa THA2.fq > THA2-bwa.sam
 
-bwa.kit/run-bwamem -o out -H sacCer3.fa THA2.fa | sh
+bwa.kit/run-bwamem -R '@RG\tPL:illumina' -o out -H sacCer3.fa THA2.fq | sh
 bwa.kit/run-bwamem -o THA2-bwa.sam -H sacCer3.fa THA2.fa | sh
 bwa.kit/run-bwamem sacCer3.fa THA2.fa > THA2-bwa.sam
+
+
 ```
 
 ***
