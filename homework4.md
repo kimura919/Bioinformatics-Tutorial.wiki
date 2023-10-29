@@ -138,6 +138,11 @@ mkdir bwa_work
 # 安装bwa
 wget -O- http://sourceforge.net/projects/bio-bwa/files/bwakit/bwakit-0.7.12_x64-linux.tar.bz2/download | bzip2 -d | tar xf -
 
+wget http://superb-sea2.dl.sourceforge.net/project/bio-bwa/bwa-0.7.12.tar.bz2
+tar jxf bwa-0.7.12.tar.bz2
+cd bwa-0.7.12
+make
+
 # 下载sacCer3.fa，通过share路径转移到bwa工作目录下，使用bwa进行mapping
 mv share/sacCer3.fa.gz bwa_work/
 cd bwa_work/
@@ -146,6 +151,7 @@ bwa.kit/bwa index sacCer3.fa
 
 cp mapping/THA2.fa bwa_work/
 bwa.kit/run-bwamem -R '@RG\tID:sample1\tSM:sample1\tPL:illumina' sacCer3.fa THA2.fa > THA2-bwa.sam
+
 bwa.kit/run-bwamem -o out -H sacCer3.fa THA2.fa | sh
 bwa.kit/run-bwamem -o THA2-bwa.sam -H sacCer3.fa THA2.fa | sh
 ```
