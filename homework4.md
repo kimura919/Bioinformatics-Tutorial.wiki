@@ -150,6 +150,9 @@ gzip -d sacCer3.fa.gz
 bwa.kit/bwa index sacCer3.fa
 
 cp mapping/THA2.fa bwa_work/
+seqtk seq THA2.fa -F  "J" > THA2.fq
+mv share/THA2.fq bwa_work/
+
 bwa.kit/run-bwamem -R '@RG\tID:sample1\tSM:sample1\tPL:illumina' sacCer3.fa THA2.fa > THA2-bwa.sam
 
 bwa.kit/run-bwamem -o out -H sacCer3.fa THA2.fa | sh
