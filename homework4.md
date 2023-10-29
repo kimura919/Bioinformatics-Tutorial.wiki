@@ -131,6 +131,23 @@ Mapping quality通常是通过考虑比对算法的不确定性、read的质量�
 
 > _4. 软件安装和资源文件的下载也是生物信息学实践中的重要步骤。请自行安装教程中未涉及的[bwa](https://github.com/lh3/bwa)软件，从[UCSC Genome Browser](https://hgdownload.soe.ucsc.edu/downloads.html)下载Yeast (S. cerevisiae, sacCer3)基因组序列。使用bwa对Yeast基因组sacCer3.fa建立索引，并利用bwa将THA2.fa，mapping到Yeast参考基因组上，并进一步转化输出得到THA2-bwa.sam文件。_
 
+```
+# 新建bwa工作目录
+mkdir bwa
+# 安装bwa
+cd bwa
+git clone https://github.com/lh3/bwa.git
+cd bwa; make
+# 下载sacCer3.fa，通过share路径转移到bwa工作目录下，使用bwa进行mapping
+mv share/sacCer3.fa bwa/
+bwa index sacCer3.fa
+bwa mem sacCer3.fa THA2.fa > THA2-bwa.sam
+```
+
+***
+
+> _利用Genome Browser浏览 [1.Mapping的 Homework](https://github.com/teaching/part-iii.-ngs-data-analyses/1.mapping#6-homework) 得到的sam/bam文件，并仿照上文中的 examples截图展示一个 gene的区域。_
+
 
 
 
