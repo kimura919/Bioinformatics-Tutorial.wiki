@@ -136,11 +136,17 @@ Mapping quality通常是通过考虑比对算法的不确定性、read的质量�
 mkdir bwa_work
 
 # 安装bwa
-wget -O- http://sourceforge.net/projects/bio-bwa/files/bwakit/bwakit-0.7.12_x64-linux.tar.bz2/download | gzip -dc | tar xf -
+wget -O- http://sourceforge.net/projects/bio-bwa/files/bwakit/bwakit-0.7.12_x64-linux.tar.bz2/download | bzip2 -d | tar xf -
 
 # 下载sacCer3.fa，通过share路径转移到bwa工作目录下，使用bwa进行mapping
-mv share/sacCer3.fa work/
+mv share/sacCer3.fa.gz bwa_work/
+cd bwa_work/
+gzip -d sacCer3.fa.gz
 bwa.kit/bwa index sacCer3.fa
+
+cp mapping/THA2.fa bwa_work/
+bwa.kit/run-bwamem -R '@RG\tID:sample1\tSM:sample1\tPL:illumina' sacCer3.fa THA2.fa > THA2-bwa.sam
+bwa.kit/run-bwamem -o out -H sacCer3.fa THA2.fa | sh
 bwa.kit/run-bwamem -o THA2-bwa.sam -H sacCer3.fa THA2.fa | sh
 ```
 
