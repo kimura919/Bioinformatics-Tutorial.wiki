@@ -154,6 +154,7 @@ bwa.kit/run-bwamem -R '@RG\tID:sample1\tSM:sample1\tPL:illumina' sacCer3.fa THA2
 
 bwa.kit/run-bwamem -o out -H sacCer3.fa THA2.fa | sh
 bwa.kit/run-bwamem -o THA2-bwa.sam -H sacCer3.fa THA2.fa | sh
+bwa.kit/run-bwamem sacCer3.fa THA2.fa > THA2-bwa.sam
 ```
 
 ***
