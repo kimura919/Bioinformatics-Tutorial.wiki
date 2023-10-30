@@ -131,40 +131,40 @@ Mapping quality通常是通过考虑比对算法的不确定性、read的质量�
 
 > _4. 软件安装和资源文件的下载也是生物信息学实践中的重要步骤。请自行安装教程中未涉及的[bwa](https://github.com/lh3/bwa)软件，从[UCSC Genome Browser](https://hgdownload.soe.ucsc.edu/downloads.html)下载Yeast (S. cerevisiae, sacCer3)基因组序列。使用bwa对Yeast基因组sacCer3.fa建立索引，并利用bwa将THA2.fa，mapping到Yeast参考基因组上，并进一步转化输出得到THA2-bwa.sam文件。_
 
+在WSL | Ubuntu中进行以下操作
 ```
 # 新建bwa工作目录
-mkdir bwa_work
+cd /mnt/d
+mkdir bwa
 
 # 安装bwa
-wget -O- http://sourceforge.net/projects/bio-bwa/files/bwakit/bwakit-0.7.12_x64-linux.tar.bz2/download | bzip2 -d | tar xf -
-
-wget http://superb-sea2.dl.sourceforge.net/project/bio-bwa/bwa-0.7.12.tar.bz2
-tar jxf bwa-0.7.12.tar.bz2
-cd bwa-0.7.12
+# https://github.com/lh3/bwa.git 下载到本地 d/bwa 解压缩
+cd bwa-master
 make
 
-# 下载sacCer3.fa，通过share路径转移到bwa工作目录下，使用bwa进行mapping
-mv share/sacCer3.fa.gz bwa_work/
-cd bwa_work/
-gzip -d sacCer3.fa.gz
-bwa.kit/bwa index sacCer3.fa
+# 比对文件准备
+# 下载sacCer3.fa文件到d/bwa/bwa-master，并建立索引
+./bwa index sacCer3.fa
 
-cp mapping/THA2.fa bwa_work/
-seqtk seq THA2.fa -F  "J" > THA2.fq
-mv share/THA2.fq bwa_work/
+# THA2.fa通过share转移到d/bwa/bwa-master
 
-bwa.kit/run-bwamem -R '@RG\tPL:illumina' sacCer3.fa THA2.fq > THA2-bwa.sam
-
-bwa.kit/run-bwamem -R '@RG\tPL:illumina' -o out -H sacCer3.fa THA2.fq | sh
-bwa.kit/run-bwamem -o THA2-bwa.sam -H sacCer3.fa THA2.fa | sh
-bwa.kit/run-bwamem sacCer3.fa THA2.fa > THA2-bwa.sam
-
+# 比对，允许2处错配
+./bwa mem -k 2 sacCer3.fa THA2.fa > THA2_bwa.sam
 
 ```
 
 ***
 
 > _利用Genome Browser浏览 [1.Mapping的 Homework](https://github.com/teaching/part-iii.-ngs-data-analyses/1.mapping#6-homework) 得到的sam/bam文件，并仿照上文中的 examples截图展示一个 gene的区域。_
+将THA2_bwa.sam转换为bam并进行index
+```
+sudo apt install samtools
+samtools sort -o THA2_bwa_sorted.bam THA2_bwa.sam
+samtools index THA2_bwa_sorted.bam
+```
+截图见Genome Browser.png文件
+
+
 
 
 
