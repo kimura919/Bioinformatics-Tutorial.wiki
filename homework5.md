@@ -37,3 +37,7 @@ samtools view -f 256 COAD.ACTB.bam | wc -l
 # 输出结果
 4923
 ```
+
+***
+
+> _（3）请根据hg38.ACTB.gff计算出在ACTB基因的每一条转录本中都被注释成intron的区域，以bed格式输出。并提取COAD.ACTB.bam中比对到ACTB基因intron区域的bam信息，后将bam转换为fastq文件。_
