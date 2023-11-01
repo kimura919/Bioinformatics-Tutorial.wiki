@@ -1,6 +1,7 @@
 > _（1）我们提供的bam文件COAD.ACTB.bam是单端测序分析的结果还是双端测序分析的结果？为什么？(提示：可以使用samtools flagstat）_
 ```
 samtools flagstat COAD.ACTB.bam
+
 # 输出结果
 185650 + 0 in total (QC-passed reads + QC-failed reads)
 4923 + 0 secondary
@@ -34,6 +35,7 @@ COAD.ACTB.bam是单端测序分析的结果，因为：
 ```
 # "256" 是SAM/BAM格式中用于表示secondary alignment的flag值，并使用wc -l命令来计算它们的数量。
 samtools view -f 256 COAD.ACTB.bam | wc -l
+
 # 输出结果
 4923
 ```
