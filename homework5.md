@@ -23,3 +23,14 @@ COAD.ACTB.bam是单端测序分析的结果，因为：
 2. "0 + 0 paired in sequencing" 表示没有成对测序（双端测序）。
 
 3. "0 + 0 read1" 和 "0 + 0 read2" 表示没有成对的读取，而是单一的读取（read1和read2通常是双端测序中的一对）。
+
+***
+
+> _（2）查阅资料回答什么叫做"secondary alignment"？并统计提供的bam文件中，有多少条记录属于"secondary alignment?" （提示：可以使用samtools view -f 获得对应secondary alignment的records进行统计）_
+
+```
+# "256" 是SAM/BAM格式中用于表示secondary alignment的flag值，并使用wc -l命令来计算它们的数量。
+samtools view -f 256 COAD.ACTB.bam | wc -l
+# 输出结果
+4923
+```
