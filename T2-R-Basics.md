@@ -16,24 +16,38 @@ data(iris)
 ***
 > _按Species列将数据分成3组，分别计算Sepal.Length的均值和标准差，保存为一个csv文件，提供代码和csv文件的内容。_
 ```
-# 根据Species列分组，计算Sepal.Length的均值和标准差
-summary_stats <- aggregate(iris$Sepal.Length, by = list(iris$Species), FUN = function(x) c(mean = mean(x), sd = sd(x)))
+# 加载iris数据集
+data(iris)
 
-# 添加列名
-colnames(summary_stats) <- c("Species", "Sepal.Length_Mean", "Sepal.Length_StdDev")
+# 按Species列分组
+grouped_data <- split(iris$Sepal.Length, iris$Species)
 
-# 保存为CSV文件
-write.csv(summary_stats, "iris_summary_stats.csv", row.names = FALSE)
-上述代码将创建一个包含均值和标准差的汇总数据框，并将其保存为名为iris_summary_stats.csv的CSV文件。
+# 计算每组的均值和标准差
+means <- sapply(grouped_data, mean)
+std_devs <- sapply(grouped_data, sd)
+
+# 创建一个数据框来存储结果
+result_df <- data.frame(Species = names(means), Mean_Sepal_Length = means, Std_Dev_Sepal_Length = std_devs)
+
+# 保存结果为CSV文件
+write.csv(result_df, file = "Sepal_Length_Stats.csv", row.names = FALSE)
 ```
 
 ***
 
-> _按Species列将数据分成3组，分别计算Sepal.Length的均值和标准差，保存为一个csv文件，提供代码和csv文件的内容。_
+> _对不同Species的Sepal.Width进行One way ANOVA分析，提供代码和输出的结果。_
 ```
 # 进行One-way ANOVA分析
 anova_result <- aov(Sepal.Width ~ Species, data = iris)
 
 # 输出分析结果
 summary(anova_result)
+```
+结果如下：
+```
+             Df Sum Sq Mean Sq F value Pr(>F)    
+Species       2  11.35   5.672   49.16 <2e-16 ***
+Residuals   147  16.96   0.115                   
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
 ```
