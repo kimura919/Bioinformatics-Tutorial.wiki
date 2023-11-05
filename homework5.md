@@ -44,6 +44,43 @@ samtools view -f 256 COAD.ACTB.bam | wc -l
 
 > _（3）请根据hg38.ACTB.gff计算出在ACTB基因的每一条转录本中都被注释成intron的区域，以bed格式输出。并提取COAD.ACTB.bam中比对到ACTB基因intron区域的bam信息，后将bam转换为fastq文件。_
 
+首先写一个脚本把ACTB在gff中第三列为"gene"的interval放在一个bed文件中，第三列为"exon"的intervals放在另外一个bed文件中。
+```
+#!/bin/bash
+
+gene_bed_file="gene_intervals.bed"
+exon_bed_file="exon_intervals.bed"
+
+while IFS=$'\t' read -r -a parts; do
+    if [[ ! ${parts[0]} == \#* && ${parts[2]} == "gene" ]]; then
+        chrom="${parts[0]}"
+        start=$((parts[3] - 1))  # Convert to 0-based coordinates
+        end="${parts[4]}"
+        echo -e "${chrom}\t${start}\t${end}" >> "${gene_bed_file}"
+    elif [[ ! ${parts[0]} == \#* && ${parts[2]} == "exon" ]]; then
+        chrom="${parts[0]"
+        start=$((parts[3] - 1))  # Convert to 0-based coordinates
+        end="${parts[4]}"
+        echo -e "${chrom}\t${start}\t${end}" >> "${exon_bed_file}"
+    fi
+done < "hg38.ACTB.gff"
+
+echo "Gene intervals written to ${gene_bed_file}"
+echo "Exon intervals written to ${exon_bed_file}"
+```
+使用bedtools subtract提取COAD.ACTB.bam中比对到ACTB基因intron区域的bam信息，并将bam转换为fastq文件。
+```
+# 使用bedtools subtract从gene_intervals中减去exon_intervals
+bedtools subtract -a gene_intervals.bed -b exon_intervals.bed > intron_intervals.bed
+
+# 使用bedtools intersect从COAD.ACTB.bam中提取与intron_intervals.bed中的区域匹配的比对信息，并将结果保存为一个新的BAM文件
+bedtools intersect -abam COAD.ACTB.bam -b intron_intervals.bed -wa -u > intron_matches.bam
+
+# 使用samtools将intron_matches.bam文件转换为fastq文件
+samtools sort -o intron_matches_sorted.bam intron_matches.bam
+samtools index intron_matches_sorted.bam
+samtools fastq -0 intron_matches.fastq intron_matches_sorted.bam
+```
 ***
 
 > _(4) 利用COAD.ACTB.bam计算出reads在ACTB基因对应的genomic interval上的coverage，以bedgraph格式输出。 （提示：对于真核生物转录组测序向基因组mapping得到的bam文件，bedtools genomecov有必要加-split参数。）_
