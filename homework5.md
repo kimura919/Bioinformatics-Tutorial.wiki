@@ -43,3 +43,23 @@ samtools view -f 256 COAD.ACTB.bam | wc -l
 ***
 
 > _（3）请根据hg38.ACTB.gff计算出在ACTB基因的每一条转录本中都被注释成intron的区域，以bed格式输出。并提取COAD.ACTB.bam中比对到ACTB基因intron区域的bam信息，后将bam转换为fastq文件。_
+
+***
+
+> _(4) 利用COAD.ACTB.bam计算出reads在ACTB基因对应的genomic interval上的coverage，以bedgraph格式输出。 （提示：对于真核生物转录组测序向基因组mapping得到的bam文件，bedtools genomecov有必要加-split参数。）_
+
+***
+
+> _人类基因组的大小是多少?基本组成是怎样的？_
+
+人类基因组的大小约为3.2亿对碱基对,大约2%为编码基因，其余的大部分是非编码区域，包括调控元件、反义链、间隔区域等。
+
+> _人类基因组中有多大的比例可以被转录成非编码RNA？请列举出主要非编码RNA的类型，并用1-2句话对它们的功能进行解释。 注：请说明数字的来源_
+
+1. 微小RNA (miRNA)：约1-2%的人类基因组可以产生miRNA。miRNA是短小的RNA片段，通常由21-23个核苷酸组成，它们在细胞中起到调控基因表达的作用。miRNA可以与目标mRNA分子相互作用，从而抑制或促进其翻译，从而影响基因表达。
+
+2. 长链非编码RNA (lncRNA)：lncRNA是一类较长的非编码RNA，它们在人类基因组中占据很大的比例。lncRNA可以参与多种细胞过程，包括基因表达调控、染色体构象的调节和细胞周期控制等。它们的功能非常多样，包括调控相邻基因的表达、转录和剪接。
+
+3. 小核RNA (snRNA)：这些RNA参与在细胞核中的前体mRNA的剪接和修饰，确保成熟的mRNA可以被翻译为蛋白质。
+
+4. 长核RNA (snoRNA)：snoRNA用于修饰其他RNA分子，如rRNA和tRNA，以确保它们的正确功能。
