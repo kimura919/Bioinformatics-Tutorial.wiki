@@ -1,5 +1,6 @@
 > _（1）我们提供的bam文件COAD.ACTB.bam是单端测序分析的结果还是双端测序分析的结果？为什么？(提示：可以使用samtools flagstat）_
 ```
+# flagstat对COAD.ACTB.bam中不同flag的reads个数以及所占的比例进行统计
 samtools flagstat COAD.ACTB.bam
 
 # 输出结果
@@ -18,7 +19,7 @@ samtools flagstat COAD.ACTB.bam
 0 + 0 with mate mapped to a different chr (mapQ>=5)0
 ```
 
-COAD.ACTB.bam是单端测序分析的结果，因为：
+由上述结果，我们可以判断COAD.ACTB.bam是单端测序分析的结果，因为：
 
 1. "185650 + 0 in total (QC-passed reads + QC-failed reads)" 表示总的比对数量，这里只提到了单个序列（单端测序）的数量。
 
@@ -95,9 +96,17 @@ bedtools intersect -a COAD.ACTB.coverage.bedgraph -b gene_intervals.bed -wa > AC
 
 > _人类基因组的大小是多少?基本组成是怎样的？_
 
-人类基因组的大小约为3.2亿对碱基对,大约2%为编码基因，其余的大部分是非编码区域，包括调控元件、反义链、间隔区域等。
+人类基因组的大小约为3.2亿对碱基对,大约2%为编码基因，其余的大部分是非编码区域，包括非编码RNA、调控元件、间隔区域等。
 
 > _人类基因组中有多大的比例可以被转录成非编码RNA？请列举出主要非编码RNA的类型，并用1-2句话对它们的功能进行解释。 注：请说明数字的来源_
+
+人类基因组中大约78%的比例被转录成非编码RNA。
+
+It is estimated that up to 80% of the human genome is transcribed into RNA molecules but less than 2% of the genome encodes the proteins, and the rest of the RNA transcripts that are not translated into protein are called non-coding RNAs (ncRNAs)[1].
+
+[1] Park EG, Ha H, Lee DH, Kim WR, Lee YJ, Bae WH, Kim HS. Genomic Analyses of Non-Coding RNAs Overlapping Transposable Elements and Its Implication to Human Diseases. Int J Mol Sci. 2022 Aug 11;23(16):8950. doi: 10.3390/ijms23168950
+
+主要非编码RNA的类型：
 
 1. 微小RNA (miRNA)：约1-2%的人类基因组可以产生miRNA。miRNA是短小的RNA片段，通常由21-23个核苷酸组成，它们在细胞中起到调控基因表达的作用。miRNA可以与目标mRNA分子相互作用，从而抑制或促进其翻译，从而影响基因表达。
 
