@@ -84,6 +84,12 @@ samtools fastq -0 intron_matches.fastq intron_matches_sorted.bam
 ***
 
 > _(4) 利用COAD.ACTB.bam计算出reads在ACTB基因对应的genomic interval上的coverage，以bedgraph格式输出。 （提示：对于真核生物转录组测序向基因组mapping得到的bam文件，bedtools genomecov有必要加-split参数。）_
+```
+samtools sort COAD.ACTB.bam > COAD.ACTB.sorted.bam
+samtools index COAD.ACTB.sorted.bam
+bedtools genomecov -ibam COAD.ACTB.sorted.bam -bg -split > COAD.ACTB.coverage.bedgraph
+bedtools intersect -a COAD.ACTB.coverage.bedgraph -b gene_intervals.bed -wa > ACTB_coverage.bedgraph
+```
 
 ***
 
