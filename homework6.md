@@ -54,7 +54,7 @@ AT1G09530	1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;
 ***
 > _4) [tumor-transcriptome-demo.tar.gz](https://cloud.tsinghua.edu.cn/d/ad22768345664924b202/files/?p=%2FFiles%2FPART_III%2F2.RNA-seq%2Fexpression_matrix%2Ftumor-transcriptome-demo.tar.gz)提供了结肠癌(COAD)，直肠癌(READ)和食道癌(ESCA)三种癌症各50个样本的bam文件用featureCount计算产生的结果。请大家编写脚本将这些文件中的counts合并到一个矩阵中(行为基因，列为样本), 计算logCPM的Z-score，并用 heatmap 展示，提供代码和heatmap。根据heatmap可视化的结果，你认为这三种癌症中哪两种癌症的转录组是最相似的?_
 
-写python脚本分别提取COAD/READ/ESCA文件夹中所有txt文件的第七列数据，手动整合在一个名为counts的excel文件中，并把相应样品名分别记为COAD1-50，READ1-50，ESCA1-50
+写python脚本分别提取COAD/READ/ESCA文件夹中所有txt文件的第七列数据，手动整合在一个名为counts的csv文件中，并把相应样品名分别记为COAD1-50，READ1-50，ESCA1-50
 ```
 import os
 import pandas as pd
@@ -86,6 +86,45 @@ output_excel_path = r'D:\# 博士\Tsinghua\课程\生物信息学实践\HW6\tumo
 result_df.to_excel(output_excel_path, index=False, header=False)
 
 print("提取并保存成功！")
+```
+编写R脚本处理counts.csv文件中的数据, 计算logCPM的Z-score，并用 heatmap 展示
+```
+# 读取counts.csv文件
+file_path <- "counts.csv"
+counts_data <- read.csv(file_path, header = TRUE, row.names = 1)
+
+# 计算CPM.matrix
+CPM.matrix <- t(1000000 * t(counts_data) / colSums(counts_data))
+
+# 计算log10.CPM.matrix
+log10.CPM.matrix <- log10(CPM.matrix + 1)
+
+# 计算z-score
+# 计算行均值
+row_means <- rowMeans(log10.CPM.matrix)
+
+# 计算行标准差，如果标准差为零，则替代为很小的非零值
+row_sds <- apply(log10.CPM.matrix, 1, function(x) {
+  sd_value <- sd(x)
+  if (sd_value == 0) {
+    sd_value <- 1e-10  # 选择一个很小的非零值
+  }
+  return(sd_value)
+})
+
+# 计算z-scores
+z.scores <- (log10.CPM.matrix - row_means) / row_sds
+
+# Clip z-scores to -2 and 2
+z.scores_clipped <- pmax(pmin(z.scores, 2), -2)
+
+# 使用pheatmap绘制热图，基因太多，设置不显示rownames
+library(pheatmap)
+
+pheatmap(z.scores_clipped, 
+         color = colorRampPalette(c("blue", "white", "red"))(100),
+         main = "Z-Scores Heatmap", show_rownames = FALSE)
+
 ```
 
 
