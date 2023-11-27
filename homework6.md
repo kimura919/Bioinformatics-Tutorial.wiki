@@ -54,3 +54,38 @@ AT1G09530	1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;
 ***
 > _4) [tumor-transcriptome-demo.tar.gz](https://cloud.tsinghua.edu.cn/d/ad22768345664924b202/files/?p=%2FFiles%2FPART_III%2F2.RNA-seq%2Fexpression_matrix%2Ftumor-transcriptome-demo.tar.gz)提供了结肠癌(COAD)，直肠癌(READ)和食道癌(ESCA)三种癌症各50个样本的bam文件用featureCount计算产生的结果。请大家编写脚本将这些文件中的counts合并到一个矩阵中(行为基因，列为样本), 计算logCPM的Z-score，并用 heatmap 展示，提供代码和heatmap。根据heatmap可视化的结果，你认为这三种癌症中哪两种癌症的转录组是最相似的?_
 
+写python脚本分别提取COAD/READ/ESCA文件夹中所有txt文件的第七列数据，手动整合在一个名为counts的excel文件中，并把相应样品名分别记为COAD1-50，READ1-50，ESCA1-50
+```
+import os
+import pandas as pd
+
+# 指定目录路径，以COAD为例
+directory_path = r'D:\# 博士\Tsinghua\课程\生物信息学实践\HW6\tumor-transcriptome-demo\COAD'
+
+# 初始化一个空的DataFrame，用于存储所有文件的第一列和第七列内容
+result_df = pd.DataFrame()
+
+# 遍历目录下的所有文件
+for idx, filename in enumerate(os.listdir(directory_path)):
+    file_path = os.path.join(directory_path, filename)
+
+    # 读取文本文件
+    data = pd.read_csv(file_path, delimiter='\t', header=None, comment='#')
+
+    # 提取第一列和第七列
+    if idx == 0:
+        selected_columns = data.iloc[:, [0, 6]]
+    else:
+        selected_columns = data.iloc[:, [6]]
+
+    # 将提取的数据添加到结果DataFrame中
+    result_df = pd.concat([result_df, selected_columns], axis=1)
+
+# 将结果保存到新的Excel文件
+output_excel_path = r'D:\# 博士\Tsinghua\课程\生物信息学实践\HW6\tumor-transcriptome-demo\output_COAD.xlsx'
+result_df.to_excel(output_excel_path, index=False, header=False)
+
+print("提取并保存成功！")
+```
+
+
