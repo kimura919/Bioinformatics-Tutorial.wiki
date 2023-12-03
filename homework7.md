@@ -1,6 +1,10 @@
 > _什么是Multiple test correction? 并解释 q value(很多时候也叫FDR) 和 p value 的差别。_
 
-参考资料：[统计笔记_余光创](https://guangchuangyu.github.io/statistics_notes/section-8.html)；[Benjamini-Hochberg方法如何控制FDR](https://zhuanlan.zhihu.com/p/342425585)
+参考资料：[统计笔记_余光创](https://guangchuangyu.github.io/statistics_notes/section-8.html);  [多重检验校正_沈文龙博客](https://wenlongshen.github.io/2017/03/12/Multiple-Testing-Correction/);  [Benjamini-Hochberg方法如何控制FDR](https://zhuanlan.zhihu.com/p/342425585)
+
+组学研究，实际把生命科学带入了大数据时代，对统计学的要求越来越高。面对一个又一个的样本，一个接一个的实验，万一科学假设太离谱，或者手抖做的糙，怎么能知道数据结果是不是碰巧成功的？为此，p值频频出现在各种组学数据分析中，RNA-seq、ChIP、GWAS等等等等，研究者最关注的都是p<0.05。
+**看似美好的背后，却最容易忽略一个事实：p值是针对单次实验做假设检验，而组学数据往往是同时进行多次检验。**
+比如RNA-seq寻找差异表达的基因，实际上进行的假设检验是：基因A是否有差异？基因B是否有差异？基因C是否有差异？
 
 Multiple test correction（多重检验校正）是一种统计学方法，用于调整因进行多次检验而导致的统计显著性水平（通常是p值）的问题。在进行大量假设检验时，单独使用显著性水平（比如0.05）可能导致过多的假阳性（即错误的拒绝真假设）。多重检验校正的目标是降低整体的错误发现率，以更有效地控制假阳性的概率。
 
