@@ -128,6 +128,9 @@ diff.table.filtered <- diff.table[abs(diff.table$logFC) > 1 & diff.table$FDR < 0
 # 保存差异分析结果
 write.table(diff.table.filtered, file = 'uvr8.light.vs.dark_edgeR.txt', sep = "\t", quote = F, row.names = T, col.names = T)
 ```
+
+***
+
 > _对于uvr8突变型的差异基因，定义|log2FC|>1，FDR<0.05的基因为差异表达基因。比较两个软件得到的差异基因有多少是重合的，有多少是不同的，用venn图的形式展示_
 ```
 # 加载所需的包
@@ -161,6 +164,9 @@ venn_result <- venn.diagram(
   alpha = 0.5
 )
 ```
+
+***
+
 > _对于edgeR找出的FDR<0.05的基因，选出log2FoldChange最大的10个基因和最小的10个基因，计算表达量log10CPM的Z-score并作热图（heatmap）_
 ```
 ```
