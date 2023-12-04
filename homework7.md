@@ -169,13 +169,118 @@ venn_result <- venn.diagram(
 
 > _对于edgeR找出的FDR<0.05的基因，选出log2FoldChange最大的10个基因和最小的10个基因，计算表达量log10CPM的Z-score并作热图（heatmap）_
 ```
+# 读取edgeR找出的差异基因文件
+file_path <- "uvr8.light.vs.dark_edgeR.txt"
+data <- read.table(file_path, header = TRUE, sep = "\t")
+# 找到logFC最大的10行和最小的10行
+top_10_max <- data[order(data$logFC, decreasing = TRUE), ][1:10, ]
+top_10_min <- data[order(data$logFC, decreasing = FALSE), ][1:10, ]
+# 合并最大和最小的数据
+selected_data <- rbind(top_10_max, top_10_min)
+# 读取原始的uvr8突变型数据
+raw.counts <- read.table("documents-export-2023-12-02/count_exon.txt", sep='\t', header = T,row.names = 1)
+uvr8.raw.counts <- raw.counts[,c("UD1_1", "UD1_2", "UD1_3", "UD0_1", "UD0_2", "UD0_3")]
+# 计算CPM.matrix
+CPM.matrix <- t(1000000 * t(uvr8.raw.counts) / colSums(uvr8.raw.counts))
+# 计算log10.CPM.matrix
+log10.CPM.matrix <- log10(CPM.matrix + 1)
+# 计算z-score
+# 计算行均值
+row_means <- rowMeans(log10.CPM.matrix)
+# 计算行标准差，如果标准差为零，则替代为很小的非零值
+row_sds <- apply(log10.CPM.matrix, 1, function(x) {
+  sd_value <- sd(x)
+  if (sd_value == 0) {
+    sd_value <- 1e-10  # 选择一个很小的非零值
+  }
+  return(sd_value)
+})
+# 计算z-scores
+z.scores <- (log10.CPM.matrix - row_means) / row_sds
+# 保留selected_data中的20个基因
+uvr8_top_z.scores <- z.scores[rownames(z.scores) %in% rownames(selected_data), ]
+# 使用pheatmap绘制热图
+library(pheatmap)
+pheatmap(uvr8_top_z.scores, 
+         color = colorRampPalette(c("blue", "white", "red"))(100),
+         main = "Z-Scores Heatmap", show_rownames = TRUE)
 ```
 
 
 > _从[wt.light.vs.dark.all.txt](https://cloud.tsinghua.edu.cn/d/ad22768345664924b202/?p=%2FFiles%2FPART_II%2F3.1.go_kegg&mode=list)(这是我们在[差异表达](https://book.ncrnalab.org/teaching/part-iii.-ngs-data-analyses/2.rna-seq/2.3.differential_expression_with_deseq2-edger)一节获得的野生型的结果)中选取显著上调的(FDR<0.05, logFC>1)的基因进行GO分析。_
 
+写一个R脚本选取显著上调的(FDR<0.05, logFC>1)的基因
+```
+# 读取数据
+data <- read.table("wt.light.vs.dark.all.txt", header = TRUE, sep = "\t")
+# 检查缺失值
+missing_values <- sum(is.na(data$padj) | is.na(data$log2FoldChange))
+# 如果存在缺失值，选择忽略它们
+if (missing_values > 0) {
+  filtered_data <- data[complete.cases(data) & data$padj < 0.05 & data$log2FoldChange > 1, ]
+} else {
+  # 否则，直接进行条件筛选
+  filtered_data <- data[data$padj < 0.05 & data$log2FoldChange > 1, ]
+}
+# 导出符合条件的基因名
+row_names <- rownames(filtered_data)
+write.table(row_names, file = "filtered_data_row_names.txt", col.names = FALSE, quote = FALSE, row.names = FALSE)
+```
+将filtered_data_row_names.txt文件中的基因名输入http://geneontology.org/进行Go分析，操作过程见Go_1.png和 Go_2.png文件，分析结果见Go_results.txt文件
+
+***
+
 > _请问上面的例子中， Fold Enrichment和P value是如何计算的? 请写出公式，并解释原理。此外，在定义显著富集的 GO terms 时为什么一般不是参考P value的大小，而是要计算一个 FDR来做为参考？_
 
+
+Fold Enrichment计算公式：
+$$
+Fold\ Enrichment=\frac{k}{K\cdot n/N}
+$$
+-   N: numbers of one organism's genes annotated with GO or of the user-provided background . 
+-   n: numbers of genes mapped to the background in the query list
+-   K: numbers of genes in one GO term
+-   k: the counts of genes mapped to the GO term in the query list
+
+Fold Enrichment是指在一组基因中，与预期相比，某个GO term 中的基因数量的倍增程度。
+上述公式中，k是实际观察到的基因数，K*n/N是预期的基因数（即该Go term中所有的基因数乘上输入基因数量占全部基因数量的比例n/N），Fold Enrichment值大于1表示在该GO term中的基因数比预期的要多，而Fold Enrichment值小于1表示基因数比预期的要少。
+
+raw P value计算公式：
+$$
+P=\frac{\begin{pmatrix}  
+  n \\  
+  k 
+\end{pmatrix}
+\begin{pmatrix}  
+  N-n \\  
+  K-k 
+\end{pmatrix}}{\begin{pmatrix}  
+  N \\  
+  K 
+\end{pmatrix}}
+$$
+尽管P值可以告诉我们一个观察到的Fold Enrichment是否显著，但在进行多重比较时，可能会出现误差。为了控制多重比较的错误，引入了False Discovery Rate（FDR）。具体解释可以见第一个问题。
+
 > _请用 KEGG enrichment 分析上一章(GO enrichment analysis)中的基因集，比较两章的结果，总结两种方法得到的生物学意义有哪些异同。_
+> 
+将filtered_data_row_names.txt文件中的基因名输入[DAVID Functional Annotation Tools (ncifcrf.gov)](https://david.ncifcrf.gov/tools.jsp)进行KEGG富集分析，操作过程见KEGG_1.png文件，分析结果见KEGG_2和KEGG_3文件
+
+### GO分析：
+
+1.  **注重功能：** GO分析主要关注基因的功能。它将基因分为三个大类：分子功能（Molecular Function）、生物过程（Biological Process）、细胞组分（Cellular Component）。每个大类都包含多个子类，形成一个层次结构。
+    
+2.  **信息层次：** GO分析提供了一个层次化的信息结构，可以看到一个生物学过程如何与更一般或更具体的过程相关联。
+    
+3.  **广泛应用：** GO分析通常用于宏观的生物学问题，例如了解一个基因集合在生物学上的共同功能。
+    
+
+### KEGG分析：
+
+1.  **注重通路：** KEGG分析主要关注基因参与的生物通路。生物通路是一系列相互作用的分子和反应，形成一个生物学功能单元。
+    
+2.  **信息全面：** KEGG提供了对基因参与的通路的详细信息，包括基因之间的相互作用、代谢网络、信号通路等。
+    
+3.  **应用于代谢和信号：** KEGG分析通常用于更具体的问题，例如了解一个基因集合在代谢或信号通路中的调控。
+
 
 
