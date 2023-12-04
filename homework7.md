@@ -129,8 +129,42 @@ diff.table.filtered <- diff.table[abs(diff.table$logFC) > 1 & diff.table$FDR < 0
 write.table(diff.table.filtered, file = 'uvr8.light.vs.dark_edgeR.txt', sep = "\t", quote = F, row.names = T, col.names = T)
 ```
 > _对于uvr8突变型的差异基因，定义|log2FC|>1，FDR<0.05的基因为差异表达基因。比较两个软件得到的差异基因有多少是重合的，有多少是不同的，用venn图的形式展示_
-
+```
+# 加载所需的包
+library(VennDiagram)
+# 读取 edgeR 文件，跳过第一行，直接提取第一列
+edgeR_file <- "uvr8.light.vs.dark_edgeR.txt"
+edgeR_genes <- read.table(edgeR_file, header = TRUE, colClasses = "character", sep = "\t", skip = 1)[, 1]
+# 读取 DESeq2 文件，直接提取第一列
+DESeq2_file <- "uvr8.light.vs.dark_DESeq2.txt"
+DESeq2_genes <- read.table(DESeq2_file, header = TRUE, colClasses = "character", sep = "\t", skip = 1)[, 1]
+#  创建包含 EdgeR 和 DESeq2 基因列表的命名列表
+gene_lists <- list(EdgeR = edgeR_genes, DESeq2 = DESeq2_genes)
+# 设置颜色
+venn_colors <- c("skyblue", "salmon")
+# 使用 venn.diagram 绘制 Venn 图
+venn_result <- venn.diagram(
+  x = gene_lists,
+  category.names = c("EdgeR", "DESeq2"),
+  filename = "DEseq2&edgeR差异基因.png",
+  output.width = 800,
+  output.height = 800,
+  output.res = 300,
+  resolution = 300,
+  cat.cex = 1.5,
+  cex = 2,
+  fontfamily = "sans",
+  fontface = "bold",
+  lwd = 2,
+  col = venn_colors,
+  fill = venn_colors,
+  alpha = 0.5
+)
+```
 > _对于edgeR找出的FDR<0.05的基因，选出log2FoldChange最大的10个基因和最小的10个基因，计算表达量log10CPM的Z-score并作热图（heatmap）_
+```
+```
+
 
 > _从[wt.light.vs.dark.all.txt](https://cloud.tsinghua.edu.cn/d/ad22768345664924b202/?p=%2FFiles%2FPART_II%2F3.1.go_kegg&mode=list)(这是我们在[差异表达](https://book.ncrnalab.org/teaching/part-iii.-ngs-data-analyses/2.rna-seq/2.3.differential_expression_with_deseq2-edger)一节获得的野生型的结果)中选取显著上调的(FDR<0.05, logFC>1)的基因进行GO分析。_
 
